@@ -1,0 +1,21 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# Raw architectural drawings (multi-hundred-MB source JPGs). Never committed —
+# scripts/optimize-images.mjs compresses these into public/projects/, which IS
+# committed since deploy targets (Render) only get the optimized output.
+/AMBUJA/
+/BAGJOLA/
+/JAGARDANGA/
+/NEWTOWN/
+/RANCHI SMART CITY/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.env*

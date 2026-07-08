@@ -1,0 +1,141 @@
+"use client";
+
+import { PROFILE } from "@/lib/projects";
+import { SectionHeading } from "./SectionHeading";
+import { Reveal } from "./Motion";
+
+/**
+ * A clear, modern résumé built from the CV: summary, experience timeline,
+ * skills, languages, education and interests — legible and well-structured.
+ */
+export function ResumeSection() {
+  return (
+    <section
+      id="about"
+      className="scroll-mt-24 border-t border-ink/12 py-20 md:py-32"
+    >
+      <SectionHeading label="Profile — Résumé" number="—" className="mb-12" />
+
+      {/* summary statement */}
+      <div className="px-5 md:px-8">
+        <Reveal>
+          <p className="max-w-4xl mono-title text-2xl leading-[1.35] text-ink md:text-[2.4rem] md:leading-[1.3]">
+            {PROFILE.summary}
+          </p>
+        </Reveal>
+      </div>
+
+      <div className="mt-16 grid grid-cols-1 gap-14 px-5 md:px-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+        {/* Experience timeline */}
+        <div>
+          <h3 className="label mb-8 !text-[0.78rem] text-ink/70">Work History</h3>
+          <div className="flex flex-col gap-10">
+            {PROFILE.experience.map((job) => (
+              <Reveal key={job.org}>
+                <article className="relative border-l-2 border-ink/15 pl-6">
+                  <span className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full bg-terracotta" />
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h4 className="font-display text-xl font-medium text-ink md:text-2xl">
+                      {job.role}
+                    </h4>
+                    <span className="text-[0.72rem] font-medium uppercase tracking-[0.14em] text-ink/55">
+                      {job.period}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm italic text-terracotta-dark md:text-base">
+                    {job.org}
+                  </p>
+                  <ul className="mt-4 flex flex-col gap-2.5">
+                    {job.points.map((pt, i) => (
+                      <li
+                        key={i}
+                        className="flex gap-3 text-sm leading-relaxed text-ink/75 md:text-[0.95rem]"
+                      >
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink/40" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        {/* Sidebar: skills / languages / education / interests */}
+        <Reveal delay={0.1} className="flex flex-col gap-12">
+          <div>
+            <h3 className="label mb-6 !text-[0.78rem] text-ink/70">Software Skills</h3>
+            <ul className="flex flex-col gap-4">
+              {PROFILE.skills.map((s) => (
+                <li key={s.name}>
+                  <div className="mb-1.5 flex items-baseline justify-between">
+                    <span className="text-sm font-medium text-ink/90">{s.name}</span>
+                    <span className="text-[0.68rem] tabular-nums text-ink/45">
+                      {s.level}%
+                    </span>
+                  </div>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
+                    <span
+                      className="block h-full rounded-full bg-terracotta"
+                      style={{ width: `${s.level}%` }}
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="label mb-6 !text-[0.78rem] text-ink/70">Languages</h3>
+            <ul className="flex flex-col gap-2.5">
+              {PROFILE.languages.map((l) => (
+                <li
+                  key={l.name}
+                  className="flex items-baseline justify-between border-b border-ink/10 pb-2.5"
+                >
+                  <span className="text-sm font-medium text-ink/90">{l.name}</span>
+                  <span className="text-xs uppercase tracking-[0.12em] text-ink/55">
+                    {l.level}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="label mb-6 !text-[0.78rem] text-ink/70">Education</h3>
+            {PROFILE.education.map((e) => (
+              <div key={e.title}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <h4 className="font-display text-lg font-medium text-ink">
+                    {e.title}
+                  </h4>
+                  <span className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/55">
+                    {e.years}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm text-ink/70">{e.org}</p>
+                <p className="text-xs text-ink/50">{e.meta}</p>
+              </div>
+            ))}
+          </div>
+
+          <div>
+            <h3 className="label mb-6 !text-[0.78rem] text-ink/70">Interests</h3>
+            <ul className="flex flex-wrap gap-2">
+              {PROFILE.hobbies.map((h) => (
+                <li
+                  key={h}
+                  className="border border-ink/20 px-3 py-1.5 text-xs text-ink/75"
+                >
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

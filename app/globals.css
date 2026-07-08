@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "kern", "liga", "calt";
+  }
+
+  ::selection {
+    @apply bg-terracotta text-paper;
+  }
+
+  /* Focus ring for keyboard users only */
+  :focus-visible {
+    outline: 2px solid theme("colors.terracotta");
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* ── Monograph display type ──────────────────────────────────────
+     Restrained, light-weight, generously tracked — the printed-book
+     register of the reference portfolio, not a heavy template. */
+  .mono-cover {
+    font-family: var(--font-display);
+    font-weight: 300;
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    font-optical-sizing: auto;
+  }
+
+  .mono-title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    line-height: 1.03;
+    letter-spacing: -0.01em;
+    font-optical-sizing: auto;
+  }
+
+  .mono-serif {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-optical-sizing: auto;
+  }
+
+  /* Large, quiet chapter numeral used behind/above section openers. */
+  .ghost-num {
+    font-family: var(--font-display);
+    font-weight: 300;
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+    color: theme("colors.ink");
+    opacity: 0.12;
+    font-optical-sizing: auto;
+  }
+
+  /* Tiny tracked uppercase — clear, legible labels. */
+  .label {
+    @apply font-sans text-[0.68rem] font-medium uppercase text-ink/65;
+    letter-spacing: 0.26em;
+  }
+  .label-sm {
+    @apply font-sans text-[0.62rem] font-medium uppercase text-ink/55;
+    letter-spacing: 0.22em;
+  }
+  /* backwards-compatible alias */
+  .eyebrow {
+    @apply label;
+  }
+
+  .spec-value {
+    @apply font-sans text-sm md:text-base tracking-tight text-ink/90;
+  }
+
+  /* Framed technical drawing — a "plate" on the page. */
+  .plan-frame {
+    @apply bg-white ring-1 ring-ink/[0.08];
+    box-shadow:
+      0 1px 1px rgba(17, 17, 17, 0.03),
+      0 22px 55px -28px rgba(17, 17, 17, 0.28);
+  }
+
+  .hairline {
+    @apply border-ink/15;
+  }
+
+  /* Pure-CSS entrance for above-the-fold content. Always resolves to the
+     visible end state (animation-fill-mode: both), so content is never left
+     hidden even without JS or when a renderer skips IntersectionObserver. */
+  .rise-in {
+    animation: riseIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer utilities {
+  .edge {
+    /* full-bleed helper for content inside a centered container */
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Respect reduced-motion: Framer Motion also reads this, but kill CSS too. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
