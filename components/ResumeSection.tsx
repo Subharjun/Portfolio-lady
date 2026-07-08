@@ -16,6 +16,30 @@ export function ResumeSection() {
     >
       <SectionHeading label="Profile — Résumé" number="—" className="mb-12" />
 
+      {/* Download résumé */}
+      <div className="px-5 md:px-8 mb-10">
+        <a
+          href="/masuma-khatun-resume.pdf"
+          download="Masuma Khatun Resume.pdf"
+          className="inline-flex items-center gap-2.5 border border-ink/30 bg-transparent px-5 py-2.5 text-sm font-medium text-ink/80 transition-colors hover:border-ink hover:text-ink"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            className="h-4 w-4 shrink-0"
+            aria-hidden="true"
+          >
+            <path
+              fillRule="evenodd"
+              d="M10 3a1 1 0 011 1v7.586l2.293-2.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 11.586V4a1 1 0 011-1zM3 16a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+              clipRule="evenodd"
+            />
+          </svg>
+          Download Résumé
+        </a>
+      </div>
+
       {/* summary statement */}
       <div className="px-5 md:px-8">
         <Reveal>
