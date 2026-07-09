@@ -14,8 +14,16 @@
   }
 
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply text-ink font-sans antialiased;
+    background-color: #d6d6d6;
     font-feature-settings: "kern", "liga", "calt";
+    /* faint drafting-sheet grid — reads as a blueprint/graph-paper ground
+       rather than flat colour, without competing with the drawings. */
+    background-image:
+      linear-gradient(rgba(17, 17, 17, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(17, 17, 17, 0.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+    background-position: -1px -1px;
   }
 
   ::selection {
@@ -90,6 +98,51 @@
     box-shadow:
       0 1px 1px rgba(17, 17, 17, 0.03),
       0 22px 55px -28px rgba(17, 17, 17, 0.28);
+  }
+
+  /* Subtle 3D lean on standalone plates (master plan, floor plan, amenity
+     drawings, cover plates) — a drafting sheet resting at a slight angle,
+     straightening on hover. rotateX only, so drag interactions (variant
+     slider) keep an unskewed horizontal axis. Not used inside the flipbook,
+     which has its own book-spread tilt. */
+  .tilt-plate {
+    transform: perspective(1600px) rotateX(3deg);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) {
+    .tilt-plate:hover {
+      transform: perspective(1600px) rotateX(0deg);
+    }
+  }
+
+  /* Drafting registration/crop marks at each corner of a plate — the
+     terracotta corner is a quiet "sheet stamp" signature. */
+  .plan-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-image:
+      linear-gradient(rgba(17, 17, 17, 0.4), rgba(17, 17, 17, 0.4)),
+      linear-gradient(rgba(17, 17, 17, 0.4), rgba(17, 17, 17, 0.4)),
+      linear-gradient(rgba(17, 17, 17, 0.4), rgba(17, 17, 17, 0.4)),
+      linear-gradient(rgba(17, 17, 17, 0.4), rgba(17, 17, 17, 0.4)),
+      linear-gradient(rgba(17, 17, 17, 0.4), rgba(17, 17, 17, 0.4)),
+      linear-gradient(rgba(17, 17, 17, 0.4), rgba(17, 17, 17, 0.4)),
+      linear-gradient(rgba(193, 90, 50, 0.9), rgba(193, 90, 50, 0.9)),
+      linear-gradient(rgba(193, 90, 50, 0.9), rgba(193, 90, 50, 0.9));
+    background-size:
+      13px 1px, 1px 13px,
+      13px 1px, 1px 13px,
+      13px 1px, 1px 13px,
+      13px 1px, 1px 13px;
+    background-position:
+      top 7px left 7px, top 7px left 7px,
+      top 7px right 7px, top 7px right 7px,
+      bottom 7px left 7px, bottom 7px left 7px,
+      bottom 7px right 7px, bottom 7px right 7px;
   }
 
   .hairline {

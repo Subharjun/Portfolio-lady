@@ -165,10 +165,10 @@ export const projects: Project[] = [
     architect: "Agarwal & Agarwal Architects Pvt. Ltd.",
     positioning:
       "A ring of residential towers held around two landscaped podiums, a club, and a retained water body — studied at two heights.",
-    heroImageKey: "ambuja-neotia/block-layout-opt-3-updated",
+    heroImageKey: "ambuja-neotia/option-2a",
     heroAlt:
-      "Colour master layout plan of the Ambuja Neotia township at Baruipur, showing residential blocks arranged around a circular Podium-1, a second podium, a clubhouse and two ponds.",
-    cardImageKey: "ambuja-neotia/block-layout-opt-3-updated",
+      "Massing study of the Ambuja Neotia township at Baruipur, showing the 80 m G+22 scheme with residential blocks arranged around a rectilinear Podium-1 and enlarged pond.",
+    cardImageKey: "ambuja-neotia/option-2a",
     cardHoverImageKey: "ambuja-neotia/typical-floor-plan-2",
     stats: [
       { label: "Plot Area", value: "8,827 sq.m / 95,013 sq.ft" },
@@ -177,48 +177,19 @@ export const projects: Project[] = [
       { label: "Typical Floor BUA", value: "7,015 sq.ft" },
     ],
     masterPlan: {
-      imageKey: "ambuja-neotia/block-layout-opt-3-updated",
-      alt: "Master layout plan of Ambuja Neotia, Baruipur — residential blocks wrapping a circular Podium-1 (61,117 sq.ft), a linear Podium-2 (35,729 sq.ft), the club, and two ponds, served by 7 m wide internal roads.",
+      imageKey: "ambuja-neotia/option-2a",
+      alt: "Massing study for Ambuja Neotia, Baruipur — 80 m / G+22 scheme with residential slab blocks around a rectilinear Podium-1 (65,356 sq.ft) and an enlarged pond of 31,628.90 sq.ft.",
       caption:
-        "Blocks wrap two podium gardens; the club faces Podium-1 while the retained and relocated ponds anchor the eastern edge. 66.5 m scheme shown.",
+        "80 m height scheme: taller slab blocks wrap a rectilinear Podium-1; the enlarged pond anchors the eastern edge.",
       legend: [
-        { n: 1, label: "Podium-1 — 61,117 sq.ft" },
-        { n: 2, label: "Podium-2 — 35,729 sq.ft" },
+        { n: 1, label: "Podium-1 — 65,356 sq.ft" },
+        { n: 2, label: "Podium-2 — 32,900 sq.ft" },
         { n: 3, label: "Club — 10,043.76 sq.ft" },
-        { n: 4, label: "Pond (excl. bank) — 16,696 sq.ft" },
+        { n: 4, label: "Pond (incl. bank) — 31,628.90 sq.ft" },
         { n: 5, label: "Relocated Pond — 6,603.59 sq.ft" },
       ],
     },
-    variants: [
-      {
-        id: "opt-66",
-        label: "66.5 m",
-        title: "Scheme A — up to 66.5 m height",
-        imageKey: "ambuja-neotia/block-layout-opt-3-updated",
-        alt: "Ambuja Neotia 66.5 m massing option: point blocks distributed around a circular Podium-1 of 61,117 sq.ft with a 16,696 sq.ft pond.",
-        stats: [
-          { label: "Building Height", value: "up to 66.5 m" },
-          { label: "Podium-1", value: "61,117 sq.ft" },
-          { label: "Podium-2", value: "35,729 sq.ft" },
-          { label: "Pond (excl. bank)", value: "16,696 sq.ft" },
-          { label: "Relocated Pond", value: "6,603.59 sq.ft" },
-        ],
-      },
-      {
-        id: "opt-80",
-        label: "80 m · G+22",
-        title: "Scheme B — up to 80 m height, G+22",
-        imageKey: "ambuja-neotia/option-2a",
-        alt: "Ambuja Neotia 80 m / G+22 massing option: taller slab blocks around a rectilinear Podium-1 of 65,356 sq.ft with an enlarged 31,628.90 sq.ft pond including its bank.",
-        stats: [
-          { label: "Building Height", value: "up to 80 m · G+22" },
-          { label: "Podium-1", value: "65,356 sq.ft" },
-          { label: "Podium-2", value: "32,900 sq.ft" },
-          { label: "Pond (incl. bank)", value: "31,628.90 sq.ft" },
-          { label: "Relocated Pond", value: "6,603.59 sq.ft" },
-        ],
-      },
-    ],
+    variants: [],
     typicalFloor: {
       imageKey: "ambuja-neotia/typical-floor-plan-2",
       alt: "Typical floor plan for Ambuja Neotia — six flats (A–F) arranged around a central lift lobby with three lifts, ranging from 2BHK to 3BHK units.",
@@ -236,11 +207,6 @@ export const projects: Project[] = [
       ],
     },
     gallery: [
-      {
-        imageKey: "ambuja-neotia/overall-plans-09-05",
-        alt: "Overall plan sheet for Ambuja Neotia showing the combined layout of blocks, podiums and services.",
-        caption: "Overall plan — combined blocks, podiums and services.",
-      },
       {
         imageKey: "ambuja-neotia/ground-floor-new",
         alt: "Ground floor plan for Ambuja Neotia showing entrance lobbies, parking and podium edges at grade.",

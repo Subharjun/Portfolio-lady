@@ -36,7 +36,7 @@ export function NextProject({ project }: { project: Project }) {
           </p>
         </div>
 
-        <div className="relative h-40 w-full overflow-hidden plan-frame md:h-52 md:w-80">
+        <div className="relative h-40 w-full overflow-hidden plan-frame tilt-plate md:h-52 md:w-80">
           <Image
             src={bg.thumb}
             alt=""

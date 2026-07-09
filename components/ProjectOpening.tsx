@@ -72,7 +72,7 @@ export function ProjectOpening({ project }: { project: Project }) {
         {/* right: opening plate */}
         <Reveal immediate delay={0.1} scale>
           <motion.figure style={{ y }} className="relative">
-            <div className="relative aspect-[4/5] w-full overflow-hidden plan-frame md:aspect-[4/4.4]">
+            <div className="relative aspect-[4/5] w-full overflow-hidden plan-frame tilt-plate md:aspect-[4/4.4]">
               <Image
                 src={asset.src}
                 alt={project.heroAlt}

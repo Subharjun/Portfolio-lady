@@ -35,7 +35,7 @@ export function PlanFigure({
         <button
           type="button"
           onClick={() => open({ asset, alt, caption })}
-          className={`group relative block w-full cursor-zoom-in overflow-hidden plan-frame ${frameClassName}`}
+          className={`group relative block w-full cursor-zoom-in overflow-hidden plan-frame tilt-plate ${frameClassName}`}
           aria-label={`Open drawing full screen: ${alt}`}
         >
           <Image

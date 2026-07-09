@@ -71,7 +71,7 @@ function BeforeAfter({ a, b }: { a: Variant; b: Variant }) {
     <div>
       <div
         ref={wrapRef}
-        className="relative w-full touch-none select-none overflow-hidden plan-frame"
+        className="relative w-full touch-none select-none overflow-hidden plan-frame tilt-plate"
         style={{ aspectRatio: `${assetA.width} / ${assetA.height}` }}
         onPointerDown={(e) => {
           dragging.current = true;
@@ -172,7 +172,7 @@ function SingleVariant({ variant }: { variant: Variant }) {
     <button
       type="button"
       onClick={() => open({ asset, alt: variant.alt, caption: variant.title })}
-      className="block w-full cursor-zoom-in overflow-hidden plan-frame"
+      className="block w-full cursor-zoom-in overflow-hidden plan-frame tilt-plate"
     >
       <Image
         src={asset.src}

@@ -41,12 +41,12 @@ export function SectionHeading({
           />
           <RevealText
             as="h2"
-            className="label !text-[0.82rem] !tracking-[0.2em] !text-ink/80"
+            className="mono-title text-[clamp(1.9rem,4.8vw,3.4rem)] uppercase tracking-tight text-ink"
           >
             {label}
           </RevealText>
           {note && (
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink/60">
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-ink/60 md:text-base">
               {note}
             </p>
           )}

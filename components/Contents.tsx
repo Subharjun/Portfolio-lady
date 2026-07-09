@@ -75,7 +75,7 @@ export function Contents({ projects }: { projects: Project[] }) {
         {/* sticky preview plate (desktop) */}
         <div className="hidden lg:block">
           <div className="sticky top-28">
-            <div className="relative aspect-[3/4] w-full overflow-hidden plan-frame">
+            <div className="relative aspect-[3/4] w-full overflow-hidden plan-frame tilt-plate">
               {projects.map((project, i) => (
                 <Image
                   key={project.slug}

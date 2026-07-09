@@ -12,6 +12,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { LegendPlan } from "@/components/LegendPlan";
 import { VariantComparator } from "@/components/VariantComparator";
 import { PlanFigure } from "@/components/PlanFigure";
+import { FlipbookViewer } from "@/components/FlipbookViewer";
 import { UnitSchedule } from "@/components/UnitSchedule";
 import { AnnotatedPlan } from "@/components/AnnotatedPlan";
 import { NextProject } from "@/components/NextProject";
@@ -149,20 +150,10 @@ export default function ProjectPage({
             <SectionHeading
               label="Drawing Set — Plates"
               number={num()}
-              note="The complete sheet set for this project."
+              note="The complete sheet set for this project, paged as an open spread. Click a page to open it full screen."
               className="mb-10 md:mb-14"
             />
-            <div className="grid grid-cols-1 gap-x-8 gap-y-12 px-4 md:grid-cols-2 md:px-8">
-              {project.gallery.map((fig) => (
-                <PlanFigure
-                  key={fig.imageKey}
-                  imageKey={fig.imageKey}
-                  alt={fig.alt}
-                  caption={fig.caption}
-                  sizes="(max-width: 768px) 100vw, 45vw"
-                />
-              ))}
-            </div>
+            <FlipbookViewer title={project.name} pages={project.gallery} />
           </section>
         )}
 

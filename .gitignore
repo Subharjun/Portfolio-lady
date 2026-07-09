@@ -19,3 +19,5 @@
 *.pem
 npm-debug.log*
 .env*
+tsconfig.tsbuildinfo
+
