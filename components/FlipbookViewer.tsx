@@ -71,7 +71,7 @@ export function FlipbookViewer({
       <div className="relative z-10 mx-auto flex max-w-5xl items-center justify-center gap-3 px-4 md:gap-8 md:px-8">
         <NavButton direction="prev" onClick={() => goto(index - 1)} disabled={!canPrev} />
 
-        <div style={{ perspective: "2400px" }} className="relative w-full max-w-3xl">
+        <div className="relative w-full max-w-3xl" style={{ transformStyle: "preserve-3d" }}>
           {/* ground shadow — stays flat while the book tilts */}
           <div
             aria-hidden
@@ -80,7 +80,11 @@ export function FlipbookViewer({
 
           <div
             className="relative flex w-full"
-            style={{ transform: "rotateX(9deg)", transformOrigin: "bottom center" }}
+            style={{
+              transform: "perspective(2400px) rotateX(9deg)",
+              transformOrigin: "bottom center",
+              transformStyle: "preserve-3d",
+            }}
           >
             <Page page={spread[0]} side="left" onExpand={expand} />
             <div
