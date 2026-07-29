@@ -57,6 +57,8 @@ export function ProjectOpening({ project }: { project: Project }) {
 
           <Reveal immediate delay={0.2} className="relative z-10 mt-8">
             <dl className="flex flex-wrap gap-x-10 gap-y-4 border-t border-ink/15 pt-6">
+              <MetaItem label="Client" value={project.client} />
+              <MetaItem label="Project Type" value={project.segment} />
               <MetaItem label="Location" value={project.location} />
               <MetaItem label="Year" value={project.year} />
               <MetaItem label="Practice" value={project.architect} />

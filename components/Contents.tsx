@@ -42,6 +42,8 @@ export function Contents({ projects }: { projects: Project[] }) {
                       {project.name}
                     </h3>
                     <p className="label-sm mt-2 truncate">
+                      {project.client}
+                      <span className="mx-2 text-ink/25">/</span>
                       {project.typology}
                       <span className="mx-2 text-ink/25">/</span>
                       {project.location}

@@ -9,7 +9,10 @@
     "prebuild": "node scripts/optimize-images.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "pdf": "npm run build && node scripts/build-pdf.mjs",
+    "pdf:only": "node scripts/build-pdf.mjs",
+    "pdf:preview": "node scripts/build-pdf.mjs --serve"
   },
   "dependencies": {
     "framer-motion": "^11.3.28",
@@ -23,6 +26,7 @@
     "@types/react-dom": "^18.3.0",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.41",
+    "puppeteer-core": "^25.4.0",
     "sharp": "^0.33.4",
     "tailwindcss": "^3.4.10",
     "typescript": "^5.5.4"

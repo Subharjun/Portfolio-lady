@@ -14,6 +14,10 @@
 /NEWTOWN/
 /RANCHI SMART CITY/
 
+# Generated print monograph (npm run pdf). Rebuildable from /print, and large —
+# move it to public/ instead if it should be downloadable from the live site.
+/masuma-khatun-portfolio.pdf
+
 # misc
 .DS_Store
 *.pem
@@ -21,3 +25,6 @@ npm-debug.log*
 .env*
 tsconfig.tsbuildinfo
 
+
+# Source portrait — optimized copy lives at public/masuma-khatun-portrait.jpg
+/masuma.jpg

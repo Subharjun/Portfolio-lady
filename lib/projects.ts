@@ -60,6 +60,9 @@ export interface Project {
   location: string;
   year: string;
   architect: string;
+  client: string;
+  /** Housing segment served, per the client brief (MIG / HIG / EWS mix). */
+  segment: string;
   positioning: string; // one-line
   heroImageKey: string;
   heroAlt: string;
@@ -163,6 +166,8 @@ export const projects: Project[] = [
     location: "Baruipur, Kolkata",
     year: "2025",
     architect: "Agarwal & Agarwal Architects Pvt. Ltd.",
+    client: "Ambuja Neotia",
+    segment: "MIG — residential & commercial building complex",
     positioning:
       "A ring of residential towers held around two landscaped podiums, a club, and a retained water body — studied at two heights.",
     heroImageKey: "ambuja-neotia/option-2a",
@@ -228,6 +233,8 @@ export const projects: Project[] = [
     location: "Ranchi, Jharkhand",
     year: "2023",
     architect: "Agarwal & Agarwal Architects Pvt. Ltd.",
+    client: "Panchwati Tattvam, Jharkhand",
+    segment: "Upper & Lower HIG — residential building complex",
     positioning:
       "Ten residential blocks strung along a 45-sector frontage, with a serpentine central club, banquet lawn and pools running the length of the site.",
     heroImageKey: "ranchi-smart-city/overall-block-layout-plan",
@@ -335,6 +342,8 @@ export const projects: Project[] = [
     location: "New Town, Kolkata",
     year: "2025",
     architect: "Agarwal & Agarwal Architects Pvt. Ltd.",
+    client: "Oswal Group",
+    segment: "Lower HIG & MIG — township planning",
     positioning:
       "Seven towers, a plotted-housing edge and a hyper-market woven around a 22,045 sq.ft podium club with a 3,500 sq.ft pool.",
     heroImageKey: "oswal-newtown/overall-plan-30-12-25",
@@ -469,6 +478,8 @@ export const projects: Project[] = [
     location: "Bagjola Canal Road, Kolkata",
     year: "2025",
     architect: "Agarwal & Agarwal Architects Pvt. Ltd.",
+    client: "Signum Group",
+    segment: "MIG & Lower HIG — residential complex",
     positioning:
       "Four blocks set on a single G+11 podium beside the canal, sharing an 11,000 sq.ft club across a landscaped deck.",
     heroImageKey: "bagjola-canal-road/new-opt-1-south-facing",
@@ -565,6 +576,8 @@ export const projects: Project[] = [
     location: "Gopalpur, Rajarhat, Kolkata",
     year: "2025",
     architect: "Agarwal & Agarwal Architects Pvt. Ltd.",
+    client: "Bhawani Group",
+    segment: "MIG — residential complex",
     positioning:
       "A Basement + Ground + 18-storey complex of three blocks at Gopalpur, with a 9,299 sq.ft club lifted onto the second-floor podium terrace.",
     heroImageKey: "jagardanga/2nd-floor-club",
