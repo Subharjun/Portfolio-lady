@@ -18,7 +18,10 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const OUT_DIR = join(ROOT, "out");
-const PDF_PATH = join(ROOT, "masuma-khatun-portfolio.pdf");
+// Written into public/ so it ships with the site and is downloadable from the
+// live URL. It lands there after the build that precedes it, so it reaches
+// out/ on the *next* build — which is what Render runs from the committed file.
+const PDF_PATH = join(ROOT, "public", "masuma-khatun-portfolio.pdf");
 
 const PAGE_WIDTH = "420mm"; // A3 landscape
 const PAGE_HEIGHT = "297mm";

@@ -85,9 +85,11 @@ function Sheet({
             flex: "0 0 auto",
           }}
         >
-          <span className="label-print">
-            {PROFILE.name} — Architecture Portfolio
-          </span>
+          {/* Live link back to the portfolio site — Chromium emits a real PDF
+              link annotation for this, so it stays clickable in any reader. */}
+          <a href={PROFILE.website} className="label-print pdf-link">
+            {PROFILE.websiteLabel}
+          </a>
           <span className="label-print">{chapter ?? YEARS}</span>
         </header>
       )}
@@ -348,85 +350,73 @@ function projectSheets(project: Project, index: number): ReactNode[] {
   const chapterNo = String(index + 1).padStart(2, "0");
   const sheets: ReactNode[] = [];
 
-  // Chapter opening
+  // Chapter opening — title page only. No plate: the master plan follows
+  // overleaf, and showing it here printed the same drawing twice in a row.
   sheets.push(
     <>
       <div
         style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gridTemplateRows: "minmax(0, 1fr)",
-          gap: "14mm",
           flex: "1 1 auto",
           minHeight: 0,
-          alignItems: "stretch",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
         }}
       >
+        <div className="ghost-num" style={{ fontSize: "84pt", marginBottom: "6mm" }}>
+          {chapterNo}
+        </div>
+        <h1
+          className="mono-title"
+          style={{ fontSize: "62pt", marginBottom: "8mm", letterSpacing: "-0.02em" }}
+        >
+          {project.name}
+        </h1>
+        <p
+          className="mono-serif"
+          style={{ fontSize: "16pt", lineHeight: 1.45, maxWidth: "230mm", marginBottom: "14mm" }}
+        >
+          {project.positioning}
+        </p>
+
         <div
           style={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            minHeight: 0,
+            display: "grid",
+            gridTemplateColumns: "repeat(3, minmax(0,1fr))",
+            gap: "6mm 14mm",
+            maxWidth: "330mm",
+            marginBottom: "12mm",
           }}
         >
-          <div className="ghost-num" style={{ fontSize: "58pt", marginBottom: "4mm" }}>
-            {chapterNo}
-          </div>
-          <h1
-            className="mono-title"
-            style={{ fontSize: "40pt", marginBottom: "5mm", letterSpacing: "-0.02em" }}
-          >
-            {project.name}
-          </h1>
-          <p
-            className="mono-serif"
-            style={{ fontSize: "13pt", lineHeight: 1.45, maxWidth: "150mm", marginBottom: "7mm" }}
-          >
-            {project.positioning}
-          </p>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(2, minmax(0,1fr))",
-              gap: "3.5mm 8mm",
-              marginBottom: "8mm",
-            }}
-          >
-            {[
-              { label: "Client", value: project.client },
-              { label: "Project Type", value: project.segment },
-              { label: "Typology", value: project.typology },
-              { label: "Location", value: project.location },
-              { label: "Year", value: project.year },
-              { label: "Architect of Record", value: project.architect },
-            ].map((m) => (
-              <div key={m.label}>
-                <div className="label-print" style={{ marginBottom: "1mm" }}>
-                  {m.label}
-                </div>
-                <div style={{ fontSize: "9.5pt", lineHeight: 1.35 }}>{m.value}</div>
+          {[
+            { label: "Client", value: project.client },
+            { label: "Project Type", value: project.segment },
+            { label: "Typology", value: project.typology },
+            { label: "Location", value: project.location },
+            { label: "Year", value: project.year },
+            { label: "Architect of Record", value: project.architect },
+          ].map((m) => (
+            <div key={m.label} style={{ borderTop: "0.3mm solid rgba(17,17,17,0.18)", paddingTop: "2.5mm" }}>
+              <div className="label-print" style={{ marginBottom: "1.4mm" }}>
+                {m.label}
               </div>
-            ))}
-          </div>
-
-          <div style={{ borderTop: "0.3mm solid rgba(17,17,17,0.18)", paddingTop: "3mm" }}>
-            <div className="label-print" style={{ marginBottom: "1.2mm" }}>
-              My Role
+              <div style={{ fontSize: "10.5pt", lineHeight: 1.35 }}>{m.value}</div>
             </div>
-            <p style={{ fontSize: "9pt", lineHeight: 1.45, color: "rgba(17,17,17,0.7)", margin: 0 }}>
-              {PROFILE.role} — sanction &amp; working drawings, OBPAS documentation and 3D
-              visualisation, produced at {project.architect}
-            </p>
-          </div>
+          ))}
         </div>
 
-        <Plate imageKey={project.heroImageKey} alt={project.heroAlt} fill />
+        <div style={{ maxWidth: "230mm" }}>
+          <div className="label-print" style={{ marginBottom: "1.4mm" }}>
+            My Role
+          </div>
+          <p style={{ fontSize: "9.6pt", lineHeight: 1.5, color: "rgba(17,17,17,0.7)", margin: 0 }}>
+            {PROFILE.role} — sanction &amp; working drawings, OBPAS documentation and 3D
+            visualisation, produced at {project.architect}
+          </p>
+        </div>
       </div>
-      {/* Above the plate in paint order — a transformed plate creates a
-          stacking context and would otherwise cover this row. */}
-      <div style={{ flex: "0 0 auto", paddingTop: "4mm", position: "relative", zIndex: 1 }}>
+
+      <div style={{ flex: "0 0 auto", paddingTop: "4mm" }}>
         <SpecList stats={project.stats} columns={project.stats.length} />
       </div>
     </>
@@ -673,11 +663,15 @@ export default function PrintPage() {
             />
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
               <span className="label-print" style={{ fontSize: "7.4pt" }}>
-                Architecture
+                Architecture &nbsp;·&nbsp; {YEARS}
               </span>
-              <span className="label-print" style={{ fontSize: "7.4pt", paddingRight: "10mm" }}>
-                {YEARS}
-              </span>
+              <a
+                href={PROFILE.website}
+                className="label-print pdf-link"
+                style={{ fontSize: "7.4pt", paddingRight: "10mm" }}
+              >
+                {PROFILE.websiteLabel}
+              </a>
             </div>
           </div>
         </div>
@@ -1079,22 +1073,35 @@ export default function PrintPage() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(4, minmax(0,1fr))",
+            gridTemplateColumns: "repeat(5, minmax(0,1fr))",
             gap: "10mm",
             marginBottom: "12mm",
           }}
         >
           {[
-            { label: "Email", value: PROFILE.email },
-            { label: "Phone", value: PROFILE.phone },
-            { label: "LinkedIn", value: PROFILE.linkedinLabel },
+            { label: "Portfolio", value: PROFILE.websiteLabel, href: PROFILE.website },
+            { label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}` },
+            {
+              label: "Phone",
+              value: PROFILE.phone,
+              href: `tel:${PROFILE.phone.replace(/\s/g, "")}`,
+            },
+            { label: "LinkedIn", value: PROFILE.linkedinLabel, href: PROFILE.linkedin },
             { label: "Address", value: PROFILE.address.join(", ") },
           ].map((c) => (
             <div key={c.label} style={{ borderTop: "0.3mm solid rgba(17,17,17,0.18)", paddingTop: "2.5mm" }}>
               <div className="label-print" style={{ marginBottom: "1.5mm" }}>
                 {c.label}
               </div>
-              <div style={{ fontSize: "10pt", lineHeight: 1.4 }}>{c.value}</div>
+              <div style={{ fontSize: "9.6pt", lineHeight: 1.4 }}>
+                {c.href ? (
+                  <a href={c.href} className="pdf-link">
+                    {c.value}
+                  </a>
+                ) : (
+                  c.value
+                )}
+              </div>
             </div>
           ))}
         </div>
@@ -1174,6 +1181,18 @@ const PRINT_CSS = `
     letter-spacing: 0.22em;
     color: rgba(17,17,17,0.62);
     line-height: 1.3;
+  }
+
+  /* Links stay clickable in the PDF but read as ordinary type — no browser
+     blue, no underline. The terracotta underline on the contact page is the
+     only visible cue. */
+  .pdf-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  a.pdf-link:not(.label-print) {
+    border-bottom: 0.25mm solid rgba(193, 90, 50, 0.55);
+    padding-bottom: 0.6mm;
   }
 
   .folio {

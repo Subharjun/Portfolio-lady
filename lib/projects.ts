@@ -95,6 +95,8 @@ export const PROFILE = {
   phone: "+91 7003819041",
   linkedin: "https://www.linkedin.com/in/masuma-khatun-58887a225",
   linkedinLabel: "linkedin.com/in/masuma-khatun",
+  website: "https://masuma-khatun.onrender.com",
+  websiteLabel: "masuma-khatun.onrender.com",
   address: ["Haji M.M Road, Achipur", "Budge Budge, Kolkata 700138"],
 
   skills: [
