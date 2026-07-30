@@ -34,6 +34,22 @@ const PAGE_W = 420; // mm — A3 landscape
 const PAGE_H = 297;
 const MARGIN = 20;
 
+/**
+ * Print palette — a deep brick red on cool grey paper, per the reference
+ * monograph. Deliberately scoped to /print: the website keeps its established
+ * terracotta-on-cream identity, so these never touch the Tailwind theme.
+ */
+const ACCENT = "#8B2F28";
+const ACCENT_RGB = "139, 47, 40";
+const PAPER = "#F0EEE9";
+/** Mid grey the drawings sit on — the same stage the site's flipbook uses. */
+const STAGE = "#C9CACB";
+/** Near-black ground for the section dividers. */
+const CHARCOAL = "#232120";
+
+/** One composed page, and the ground it sits on. */
+type SheetSpec = { content: ReactNode; background?: string; dark?: boolean };
+
 const YEARS = "2022 — 2026";
 
 // ── page-level chrome ────────────────────────────────────────────────────────
@@ -49,18 +65,20 @@ function Sheet({
   chapter,
   last = false,
   bleed = false,
-  background = "#F7F5F2",
+  dark = false,
+  background = PAPER,
 }: {
   children: ReactNode;
   folio: number;
   chapter?: string;
   last?: boolean;
   bleed?: boolean;
+  dark?: boolean;
   background?: string;
 }) {
   return (
     <section
-      className="sheet"
+      className={`sheet${dark ? " sheet-dark" : ""}`}
       style={{
         width: `${PAGE_W}mm`,
         height: `${PAGE_H}mm`,
@@ -346,13 +364,15 @@ function PlateWithColumn({
   );
 }
 
-function projectSheets(project: Project, index: number): ReactNode[] {
+function projectSheets(project: Project, index: number): SheetSpec[] {
   const chapterNo = String(index + 1).padStart(2, "0");
-  const sheets: ReactNode[] = [];
+  const sheets: SheetSpec[] = [];
+  const add = (content: ReactNode, opts: Omit<SheetSpec, "content"> = {}) =>
+    sheets.push({ content, ...opts });
 
   // Chapter opening — title page only. No plate: the master plan follows
   // overleaf, and showing it here printed the same drawing twice in a row.
-  sheets.push(
+  add(
     <>
       <div
         style={{
@@ -423,7 +443,7 @@ function projectSheets(project: Project, index: number): ReactNode[] {
   );
 
   // Master plan + legend
-  sheets.push(
+  add(
     <PlateWithColumn
       title="Master Plan"
       figure={project.masterPlan}
@@ -444,7 +464,7 @@ function projectSheets(project: Project, index: number): ReactNode[] {
 
   // Design options
   if (project.variants?.length) {
-    sheets.push(
+    add(
       <>
         <SheetTitle
           label="Design Options"
@@ -486,7 +506,7 @@ function projectSheets(project: Project, index: number): ReactNode[] {
   // Typical floor + unit schedule
   if (project.typicalFloor) {
     const tf = project.typicalFloor;
-    sheets.push(
+    add(
       <PlateWithColumn
         title={tf.eyebrow ?? "Typical Floor"}
         figure={tf}
@@ -505,7 +525,7 @@ function projectSheets(project: Project, index: number): ReactNode[] {
   // Clubhouse + amenities
   if (project.clubhouse) {
     const club = project.clubhouse;
-    sheets.push(
+    add(
       <PlateWithColumn
         title="Clubhouse & Amenities"
         figure={club}
@@ -523,7 +543,7 @@ function projectSheets(project: Project, index: number): ReactNode[] {
 
   // Access & circulation
   if (project.circulation) {
-    sheets.push(
+    add(
       <>
         <SheetTitle label="Access & Circulation" note={project.circulation.caption} />
         <div style={{ flex: "1 1 auto", minHeight: 0, display: "flex" }}>
@@ -541,7 +561,7 @@ function projectSheets(project: Project, index: number): ReactNode[] {
   const gallery = project.gallery ?? [];
   for (let i = 0; i < gallery.length; i += 2) {
     const pair = gallery.slice(i, i + 2);
-    sheets.push(
+    add(
       <>
         <SheetTitle
           label="Drawing Set — Plates"
@@ -572,7 +592,8 @@ function projectSheets(project: Project, index: number): ReactNode[] {
             />
           ))}
         </div>
-      </>
+      </>,
+      { background: STAGE }
     );
   }
 
@@ -582,7 +603,7 @@ function projectSheets(project: Project, index: number): ReactNode[] {
 // ── the document ─────────────────────────────────────────────────────────────
 
 export default function PrintPage() {
-  type Leaf = { content: ReactNode; chapter?: string; bleed?: boolean; background?: string };
+  type Leaf = SheetSpec & { chapter?: string; bleed?: boolean };
   const leaves: Leaf[] = [];
 
   // Cover — typographic, with the accent panel carrying the right edge. No
@@ -590,7 +611,7 @@ export default function PrintPage() {
   // cover shouldn't spend one up front.
   leaves.push({
     bleed: true,
-    background: "#F7F5F2",
+    background: PAPER,
     content: (
       <div style={{ position: "relative", width: "100%", height: "100%" }}>
         {/* Accent panel, bled off the right edge. */}
@@ -601,7 +622,7 @@ export default function PrintPage() {
             right: 0,
             bottom: 0,
             width: "150mm",
-            background: "#C15A32",
+            background: ACCENT,
           }}
         />
         {/* Hairline rule offset into the panel — the drafting-sheet border. */}
@@ -612,7 +633,7 @@ export default function PrintPage() {
             right: "14mm",
             bottom: "14mm",
             width: "122mm",
-            border: "0.4mm solid rgba(247,245,242,0.42)",
+            border: "0.4mm solid rgba(240,238,233,0.42)",
           }}
         />
 
@@ -680,17 +701,17 @@ export default function PrintPage() {
   });
 
   // Chapters are composed before the contents page so the index can cite real
-  // folio numbers. Front matter is cover / contents / hello / about, so the
-  // first chapter opening lands on sheet 5.
-  const FRONT_MATTER = 4;
+  // folio numbers. Front matter is cover / contents / hello / about / the dark
+  // Projects divider, so the first chapter opening lands on sheet 6.
+  const FRONT_MATTER = 5;
   const chapterLeaves: Leaf[] = [];
   const openingFolio = new Map<string, number>();
 
   projects.forEach((project, index) => {
     const chapter = `Chapter ${String(index + 1).padStart(2, "0")} — ${project.name}`;
     openingFolio.set(project.slug, chapterLeaves.length + FRONT_MATTER + 1);
-    projectSheets(project, index).forEach((content) => {
-      chapterLeaves.push({ content, chapter });
+    projectSheets(project, index).forEach((spec) => {
+      chapterLeaves.push({ ...spec, chapter });
     });
   });
 
@@ -762,7 +783,7 @@ export default function PrintPage() {
             right: 0,
             width: "26mm",
             height: "150mm",
-            background: "#C15A32",
+            background: ACCENT,
           }}
         />
       </>
@@ -791,7 +812,7 @@ export default function PrintPage() {
             style={{
               width: "42mm",
               height: "0.5mm",
-              background: "#C15A32",
+              background: ACCENT,
               marginBottom: "7mm",
             }}
           />
@@ -822,7 +843,7 @@ export default function PrintPage() {
               top: 0,
               width: "86mm",
               height: "152mm",
-              background: "#C15A32",
+              background: ACCENT,
             }}
           />
           <img
@@ -836,6 +857,7 @@ export default function PrintPage() {
               height: "166mm",
               objectFit: "cover",
               objectPosition: "center 26%",
+              filter: "grayscale(1) contrast(1.06)",
               boxShadow: "0 6mm 14mm -6mm rgba(17,17,17,0.42)",
             }}
           />
@@ -933,6 +955,83 @@ export default function PrintPage() {
     ),
   });
 
+  // Dark section divider — the tonal break between front matter and the work,
+  // standing in for the reference deck's full-bleed photographic dividers.
+  leaves.push({
+    bleed: true,
+    dark: true,
+    background: CHARCOAL,
+    content: (
+      <div style={{ position: "relative", width: "100%", height: "100%" }}>
+        <div
+          style={{
+            position: "absolute",
+            right: 0,
+            top: "58mm",
+            width: "34mm",
+            height: "120mm",
+            background: ACCENT,
+          }}
+        />
+        <div
+          style={{
+            position: "relative",
+            height: "100%",
+            padding: `${MARGIN}mm ${MARGIN + 34}mm ${MARGIN}mm ${MARGIN + 8}mm`,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+          }}
+        >
+          <span className="label-print">{PROFILE.websiteLabel}</span>
+
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.1fr", gap: "20mm", alignItems: "center" }}>
+            <div>
+              <h2
+                className="mono-cover"
+                style={{ fontSize: "68pt", textTransform: "uppercase", letterSpacing: "0.02em" }}
+              >
+                Projects
+              </h2>
+              <div
+                style={{ width: "42mm", height: "0.5mm", background: ACCENT, margin: "8mm 0 6mm" }}
+              />
+              <p className="note" style={{ fontSize: "10pt", maxWidth: "120mm" }}>
+                Five residential and mixed-use complexes across West Bengal and Jharkhand,
+                documented from sanction stage through working drawings.
+              </p>
+            </div>
+
+            <div>
+              {projects.map((p, i) => (
+                <div
+                  key={p.slug}
+                  style={{
+                    display: "flex",
+                    alignItems: "baseline",
+                    gap: "6mm",
+                    padding: "4mm 0",
+                    borderBottom: "0.2mm solid rgba(240,238,233,0.18)",
+                  }}
+                >
+                  <span className="mono-serif" style={{ fontSize: "13pt", opacity: 0.5, width: "10mm" }}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="mono-title" style={{ fontSize: "17pt", flex: "1 1 auto" }}>
+                    {p.name}
+                  </span>
+                  <span className="label-print">{p.year}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <span className="label-print">Chapters 01 — 05</span>
+        </div>
+      </div>
+    ),
+  });
+
   leaves.push(...chapterLeaves);
 
   // Curriculum vitae
@@ -1000,7 +1099,7 @@ export default function PrintPage() {
                 </div>
                 <div style={{ height: "0.9mm", background: "rgba(17,17,17,0.12)" }}>
                   <div
-                    style={{ width: `${s.level}%`, height: "100%", background: "#C15A32" }}
+                    style={{ width: `${s.level}%`, height: "100%", background: ACCENT }}
                   />
                 </div>
               </div>
@@ -1124,6 +1223,7 @@ export default function PrintPage() {
             folio={i + 1}
             chapter={leaf.chapter}
             bleed={leaf.bleed}
+            dark={leaf.dark}
             background={leaf.background}
             last={i === leaves.length - 1}
           >
@@ -1183,6 +1283,13 @@ const PRINT_CSS = `
     line-height: 1.3;
   }
 
+  /* Divider sheets invert: paper-coloured type on the charcoal ground. */
+  .sheet-dark { color: ${PAPER}; }
+  .sheet-dark .label-print { color: rgba(240, 238, 233, 0.7); }
+  .sheet-dark .note { color: rgba(240, 238, 233, 0.72); }
+  .sheet-dark .folio { color: rgba(240, 238, 233, 0.5); }
+  .sheet-dark .ghost-num { color: ${PAPER}; }
+
   /* Links stay clickable in the PDF but read as ordinary type — no browser
      blue, no underline. The terracotta underline on the contact page is the
      only visible cue. */
@@ -1191,8 +1298,23 @@ const PRINT_CSS = `
     text-decoration: none;
   }
   a.pdf-link:not(.label-print) {
-    border-bottom: 0.25mm solid rgba(193, 90, 50, 0.55);
+    border-bottom: 0.25mm solid rgba(${ACCENT_RGB}, 0.55);
     padding-bottom: 0.6mm;
+  }
+
+  /* The plate corner marks are terracotta site-wide; restate the last two
+     gradients in the print accent so the registration marks match the
+     monograph palette rather than the website's. */
+  .print-root .plan-frame::after {
+    background-image:
+      linear-gradient(rgba(17, 17, 17, 0.4), rgba(17, 17, 17, 0.4)),
+      linear-gradient(rgba(17, 17, 17, 0.4), rgba(17, 17, 17, 0.4)),
+      linear-gradient(rgba(17, 17, 17, 0.4), rgba(17, 17, 17, 0.4)),
+      linear-gradient(rgba(17, 17, 17, 0.4), rgba(17, 17, 17, 0.4)),
+      linear-gradient(rgba(17, 17, 17, 0.4), rgba(17, 17, 17, 0.4)),
+      linear-gradient(rgba(17, 17, 17, 0.4), rgba(17, 17, 17, 0.4)),
+      linear-gradient(rgba(${ACCENT_RGB}, 0.9), rgba(${ACCENT_RGB}, 0.9)),
+      linear-gradient(rgba(${ACCENT_RGB}, 0.9), rgba(${ACCENT_RGB}, 0.9));
   }
 
   .folio {
